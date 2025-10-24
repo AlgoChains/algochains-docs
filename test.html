@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Markdown Loading</title>
+</head>
+<body>
+    <h1>Testing Markdown File Access</h1>
+    <div id="result"></div>
+    
+    <script>
+        async function testLoad() {
+            const result = document.getElementById('result');
+            
+            try {
+                result.innerHTML = 'Attempting to load /docs/getting-started.md...<br>';
+                
+                const response = await fetch('/docs/getting-started.md');
+                result.innerHTML += `Response status: ${response.status}<br>`;
+                result.innerHTML += `Response ok: ${response.ok}<br>`;
+                
+                if (response.ok) {
+                    const text = await response.text();
+                    result.innerHTML += `Content length: ${text.length} bytes<br>`;
+                    result.innerHTML += `First 200 chars: ${text.substring(0, 200)}<br>`;
+                } else {
+                    result.innerHTML += `Error: ${response.statusText}<br>`;
+                }
+            } catch (error) {
+                result.innerHTML += `Exception: ${error.message}<br>`;
+            }
+        }
+        
+        testLoad();
+    </script>
+</body>
+</html>
